@@ -39,16 +39,17 @@
 
         lower {
             display-name = "Lower";
+            // Right half copied from the Lily58's Lower layer.
             // -----------------------------------------------------------------------------------------
             // |  ½    |  !   |  "   |  #   |  $   |  %   |   &   |  /    |  (   |  )   |   =   |  ?    |
-            // |  DEL  |  F1  |  F2  | RCLK | LCLK |  F5  |  F6   | M←    | M↓   | M↑   |  M→   |  *    |
-            // |       |  F7  |  F8  |  F9  |  F10 |  F11 |  F12  |  {    |  }   | HOME |  END  |       |
-            // |       |      |      |      |      |      |       |       | NEXT | VOL- | VOL+  | PLAY  |
+            // |  F1   |  F2  |  F3  |  F4  |  F5  |  F6  |   ^   |  '    |  *   |  (   |   )   |  ´    |
+            // |       |  F7  |  F8  |  F9  |  F10 |  F11 |   <   |  \    |  +   |  {   |   }   |  |    |
+            // |  F12  |      |      |      |      |      |       |       | DEL  |      | HOME  |  END  |
             bindings = <
                 &kp FI_ONE_HALF &kp FI_EXCL &kp FI_DQT &kp FI_HASH &kp FI_DOLLAR &kp FI_PERCENT &kp FI_AMPS &kp FI_SLASH &kp FI_LPAR &kp FI_RPAR &kp FI_EQUAL &kp FI_QUESTION
-                &kp DEL &kp F1 &kp F2 &mkp RCLK &mkp LCLK &kp F5 &kp F6 &mmv MOVE_LEFT &mmv MOVE_DOWN &mmv MOVE_UP &mmv MOVE_RIGHT &kp FI_ASTERISK
-                &trans &kp F7 &kp F8 &kp F9 &kp F10 &kp F11 &kp F12 &kp FI_LBRC &kp FI_RBRC &kp HOME &kp END &trans
-                &trans &trans &trans &trans &trans &trans &trans &trans &kp C_NEXT &kp C_VOL_DN &kp C_VOL_UP &kp C_PP
+                &kp F1 &kp F2 &kp F3 &kp F4 &kp F5 &kp F6 &kp FI_CARET &kp FI_SQT &kp FI_ASTERISK &kp FI_LPAR &kp FI_RPAR &kp FI_ACUTE
+                &trans &kp F7 &kp F8 &kp F9 &kp F10 &kp F11 &kp FI_LT &kp FI_BSLH &kp FI_PLUS &kp FI_LBRC &kp FI_RBRC &kp FI_PIPE
+                &kp F12 &trans &trans &trans &trans &trans &trans &trans &kp DEL &trans &kp HOME &kp END
             >;
         };
 
@@ -65,6 +66,31 @@
                 &trans &kp FI_LT &kp FI_GT &kp FI_TILDE &kp FI_CARET &kp FI_GRAVE &kp FI_EURO &kp FI_LBKT &kp FI_RBKT &kp PG_UP &kp PG_DN &trans
                 &sys_reset &bootloader &bt BT_CLR &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &trans &kp C_NEXT &kp C_VOL_DN &kp C_VOL_UP &kp C_PP
             >;
+        };
+
+        adjust {
+            display-name = "Adjust";
+            // Hold Lower + Raise. Mouse, like the Lily58's Adjust layer.
+            // -----------------------------------------------------------------------------------------
+            // |       |      |      | SCR↓ | SCR↑ |      |       |       |      |      |       |       |
+            // |       |      |      | RCLK | LCLK |      |       |  M←   |  M↓  |  M↑  |  M→   |       |
+            // |       |      |      |      |      |      |       |       |      |      |       |       |
+            // |       |      |      |      | LOWR |      |       | RAIS  |      |      |       |       |
+            bindings = <
+                &none &none &none &msc SCRL_DOWN &msc SCRL_UP &none &none &none &none &none &none &none
+                &none &none &none &mkp RCLK &mkp LCLK &none &none &mmv MOVE_LEFT &mmv MOVE_DOWN &mmv MOVE_UP &mmv MOVE_RIGHT &none
+                &none &none &none &none &none &none &none &none &none &none &none &none
+                &none &trans &trans &trans &trans &trans &trans &trans &trans &trans &none &none
+            >;
+        };
+    };
+
+    // Holding Lower (1) and Raise (2) together turns on Adjust (3).
+    conditional_layers {
+        compatible = "zmk,conditional-layers";
+        tri_layer {
+            if-layers = <1 2>;
+            then-layer = <3>;
         };
     };
 };
