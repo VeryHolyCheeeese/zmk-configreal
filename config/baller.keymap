@@ -18,26 +18,6 @@
 //};
 
 / {
-    macros {
-        // ~ ^ ` are dead keys on the Finnish layout: they wait for the next
-        // key. These tap a space afterwards so the character appears straight away.
-        fi_tilde: fi_tilde {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&kp FI_TILDE &kp SPACE>;
-        };
-        fi_caret: fi_caret {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&kp FI_CARET &kp SPACE>;
-        };
-        fi_grave: fi_grave {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&kp FI_GRAVE &kp SPACE>;
-        };
-    };
-
     keymap {
         compatible = "zmk,keymap";
 
@@ -82,7 +62,7 @@
             bindings = <
                 &kp FI_SECTION &kp FI_N1 &kp FI_N2 &kp FI_N3 &kp FI_N4 &kp FI_N5 &kp FI_N6 &kp FI_N7 &kp FI_N8 &kp FI_N9 &kp FI_N0 &kp FI_PLUS
                 &kp DEL &kp FI_ASTERISK &kp FI_AT &kp FI_LBRC &kp FI_RBRC &kp FI_PIPE &kp FI_SQT &kp LEFT &kp DOWN &kp UP &kp RIGHT &kp FI_BSLH
-                &trans &kp FI_LT &kp FI_GT &fi_tilde &fi_caret &fi_grave &kp FI_EURO &kp FI_LBKT &kp FI_RBKT &kp PG_UP &kp PG_DN &trans
+                &trans &kp FI_LT &kp FI_GT &kp FI_TILDE &kp FI_CARET &kp FI_GRAVE &kp FI_EURO &kp FI_LBKT &kp FI_RBKT &kp PG_UP &kp PG_DN &trans
                 &sys_reset &bootloader &bt BT_CLR &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &trans &kp C_NEXT &kp C_VOL_DN &kp C_VOL_UP &kp C_PP
             >;
         };
