@@ -24,14 +24,14 @@
         default_layer {
             display-name = "Base";
             // -----------------------------------------------------------------------------------------
-            // |  TAB  |  Q   |  W   |  E   |  R   |  T   |   Y   |  U    |  I   |  O   |   P   | BSPC  |
-            // |  ESC  |  A   |  S   |  D   |  F   |  G   |   H   |  J    |  K   |  L   |   Ö   |  Ä    |
-            // | SHIFT |  Z   |  X   |  C   |  V   |  B   |   N   |  M    |  ,   |  .   |   -   | RCTRL |
+            // |  ESC  |  Q   |  W   |  E   |  R   |  T   |   Y   |  U    |  I   |  O   |   P   | BSPC  |
+            // |  TAB  |  A   |  S   |  D   |  F   |  G   |   H   |  J    |  K   |  L   |   Ö   |  Ä    |
+            // | LCTRL |  Z   |  X   |  C   |  V   |  B   |   N   |  M    |  ,   |  .   |   -   | RCTRL |
             // | SHIFT | LCTRL | LALT | LGUI | LOWR | SPACE |  RET  | RAIS | BSPC | RALT |  ---  | RSHFT |
             bindings = <
-                &kp TAB   &kp Q     &kp W    &kp E    &kp R   &kp T      &kp Y     &kp U   &kp I     &kp O    &kp P     &kp BSPC
-                &kp ESC   &kp A     &kp S    &kp D    &kp F   &kp G      &kp H     &kp J   &kp K     &kp L    &kp FI_O_UMLAUT &kp FI_A_UMLAUT
-                &kp LSHFT &kp Z     &kp X    &kp C    &kp V   &kp B      &kp N     &kp M   &kp FI_COMMA &kp FI_DOT &kp FI_MINUS &kp RCTRL
+                &kp ESC   &kp Q     &kp W    &kp E    &kp R   &kp T      &kp Y     &kp U   &kp I     &kp O    &kp P     &kp BSPC
+                &kp TAB   &kp A     &kp S    &kp D    &kp F   &kp G      &kp H     &kp J   &kp K     &kp L    &kp FI_O_UMLAUT &kp FI_A_UMLAUT
+                &kp LCTRL &kp Z     &kp X    &kp C    &kp V   &kp B      &kp N     &kp M   &kp FI_COMMA &kp FI_DOT &kp FI_MINUS &kp RCTRL
                 &kp LSHFT &kp LCTRL &kp LALT &kp LGUI &mo 1   &kp SPACE  &kp RET   &mo 2   &kp BSPC  &kp RALT &trans    &kp RSHFT
             >;
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>;
@@ -43,13 +43,13 @@
             // -----------------------------------------------------------------------------------------
             // |  ½    |  !   |  "   |  #   |  $   |  %   |   &   |  /    |  (   |  )   |   =   |  ?    |
             // |  F1   |  F2  |  F3  |  F4  |  F5  |  F6  |   ^   |  '    |  *   |  (   |   )   |  ´    |
-            // |       |  F7  |  F8  |  F9  |  F10 |  F11 |   <   |  \    |  +   |  {   |   }   |  |    |
-            // |  F12  |      |      |      |      |      |       |       | DEL  |      | HOME  |  END  |
+            // |  F12  |  F7  |  F8  |  F9  |  F10 |  F11 |   <   |  \    |  +   |  {   |   }   |  |    |
+            // |       |      |      |      |      |      |       |       | DEL  |      | HOME  |  END  |
             bindings = <
                 &kp FI_ONE_HALF &kp FI_EXCL &kp FI_DQT &kp FI_HASH &kp FI_DOLLAR &kp FI_PERCENT &kp FI_AMPS &kp FI_SLASH &kp FI_LPAR &kp FI_RPAR &kp FI_EQUAL &kp FI_QUESTION
                 &kp F1 &kp F2 &kp F3 &kp F4 &kp F5 &kp F6 &kp FI_CARET &kp FI_SQT &kp FI_ASTERISK &kp FI_LPAR &kp FI_RPAR &kp FI_ACUTE
-                &trans &kp F7 &kp F8 &kp F9 &kp F10 &kp F11 &kp FI_LT &kp FI_BSLH &kp FI_PLUS &kp FI_LBRC &kp FI_RBRC &kp FI_PIPE
-                &kp F12 &trans &trans &trans &trans &trans &trans &trans &kp DEL &trans &kp HOME &kp END
+                &kp F12 &kp F7 &kp F8 &kp F9 &kp F10 &kp F11 &kp FI_LT &kp FI_BSLH &kp FI_PLUS &kp FI_LBRC &kp FI_RBRC &kp FI_PIPE
+                &trans &trans &trans &trans &trans &trans &trans &trans &kp DEL &trans &kp HOME &kp END
             >;
         };
 
