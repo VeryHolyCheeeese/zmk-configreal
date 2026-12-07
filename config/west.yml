@@ -4,11 +4,17 @@ manifest:
   remotes:
     - name: zmkfirmware
       url-base: https://github.com/zmkfirmware
+    - name: joelspadin
+      url-base: https://github.com/joelspadin
     # Additional modules containing boards/shields/custom code can be listed here as well
     # See https://docs.zephyrproject.org/3.2.0/develop/west/manifest.html#projects
   projects:
     - name: zmk
       remote: zmkfirmware
       import: app/west.yml
+    # Finnish key codes (FI_ASTERISK, FI_AT, ...) for keys_fi.h
+    - name: zmk-locales
+      remote: joelspadin
+      revision: be0427eaa80c7bb9a3d74ab11a78d53b98f5c5aa
   self:
     path: config
